@@ -9,6 +9,12 @@ use Illuminate\Broadcasting\PrivateChannel;
 use Illuminate\Contracts\Broadcasting\ShouldBroadcastNow;
 use Illuminate\Queue\SerializesModels;
 
+/**
+ * Development example -- not part of the published package.
+ *
+ * Demonstrates a simple broadcast event for testing the conduit driver.
+ * Usage: Event::dispatch(new TestBroadcast('hello'))
+ */
 class TestBroadcast implements ShouldBroadcastNow
 {
     use SerializesModels;

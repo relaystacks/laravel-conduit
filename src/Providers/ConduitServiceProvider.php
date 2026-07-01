@@ -9,8 +9,16 @@ use Illuminate\Support\ServiceProvider;
 use RelayStack\Conduit\UnixSocketTransport;
 use RelayStack\LaravelConduit\Broadcasters\ConduitBroadcaster;
 
+/**
+ * Registers the "conduit" broadcast driver with Laravel's BroadcastManager.
+ *
+ * Auto-discovered via the extra.laravel.providers key in composer.json.
+ */
 class ConduitServiceProvider extends ServiceProvider
 {
+    /**
+     * Merge default config and register the conduit broadcast driver.
+     */
     public function register(): void
     {
         $this->mergeConfigFrom(
@@ -31,6 +39,9 @@ class ConduitServiceProvider extends ServiceProvider
         });
     }
 
+    /**
+     * Publish the conduit config file (tag: conduit-config).
+     */
     public function boot(): void
     {
         if ($this->app->runningInConsole()) {

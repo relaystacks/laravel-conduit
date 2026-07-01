@@ -10,14 +10,35 @@ use Illuminate\Support\Facades\Log;
 use RelayStack\Conduit\TransportInterface;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 
+/**
+ * Laravel broadcast driver that sends events to the conduit-echo relay via a Unix socket.
+ *
+ * Uses Pusher channel naming conventions (private-, presence- prefixes).
+ * Supports both authenticated and guest users on presence channels.
+ */
 class ConduitBroadcaster extends Broadcaster
 {
     use UsePusherChannelConventions;
 
+    /**
+     * @param  TransportInterface  $transport  The underlying transport for delivering messages
+     */
     public function __construct(
         private readonly TransportInterface $transport,
     ) {}
 
+    /**
+     * Authorize a channel subscription request.
+     *
+     * Private channels require an authenticated user. Presence channels delegate
+     * to the channel callback, which controls guest access via its type hint
+     * (?User = guests allowed, User = auth required).
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return mixed
+     *
+     * @throws AccessDeniedHttpException
+     */
     public function auth($request): mixed
     {
         $channelName = $this->normalizeChannelName($request->channel_name);
@@ -37,6 +58,16 @@ class ConduitBroadcaster extends Broadcaster
         }
     }
 
+    /**
+     * Build the auth response for the browser.
+     *
+     * For presence channels, constructs channel_data with user_id and user_info.
+     * Guest users receive a random "guest-NNNNNN" identifier.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  mixed  $result  Return value from the channel authorization callback
+     * @return string  JSON-encoded auth response
+     */
     public function validAuthenticationResponse($request, $result): mixed
     {
         if (str_starts_with($request->channel_name, 'presence-')) {
@@ -64,6 +95,15 @@ class ConduitBroadcaster extends Broadcaster
         return json_encode($result);
     }
 
+    /**
+     * Broadcast an event to one or more channels via the transport.
+     *
+     * Failures are logged but not thrown.
+     *
+     * @param  array<int, \Illuminate\Broadcasting\Channel|string>  $channels
+     * @param  string  $event
+     * @param  array<string, mixed>  $payload
+     */
     public function broadcast(array $channels, $event, array $payload = []): void
     {
         foreach ($channels as $channel) {
