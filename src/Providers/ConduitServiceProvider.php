@@ -22,7 +22,7 @@ class ConduitServiceProvider extends ServiceProvider
             $manager->extend('conduit', function ($app, array $config): ConduitBroadcaster {
                 $transport = new UnixSocketTransport(
                     socketPath: $config['socket_path'] ?? config('conduit.socket_path'),
-                    timeout:    $config['timeout']     ?? config('conduit.timeout', 2),
+                    timeout:   (int) $config['timeout']     ?? (int) config('conduit.timeout', 2),
                     secret:     $config['secret']      ?? config('conduit.secret'),
                 );
 
