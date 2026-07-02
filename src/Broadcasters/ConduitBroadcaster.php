@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace RelayStack\LaravelConduit\Broadcasters;
+namespace RelayStacks\LaravelConduit\Broadcasters;
 
 use Illuminate\Broadcasting\Broadcasters\Broadcaster;
 use Illuminate\Broadcasting\Broadcasters\UsePusherChannelConventions;
 use Illuminate\Support\Facades\Log;
-use RelayStack\Conduit\TransportInterface;
+use RelayStacks\Conduit\TransportInterface;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 
 /**

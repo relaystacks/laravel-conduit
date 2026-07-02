@@ -1,41 +1,29 @@
 {
-    "name": "relaystack/laravel-conduit",
-    "description": "Laravel broadcast driver for the Conduit ecosystem. Writes events to a Unix socket via relaystack/conduit-php.",
+    "name": "relaystacks/laravel-conduit",
+    "description": "Laravel broadcast driver for the Conduit ecosystem. Writes events to a Unix socket via relaystacks/conduit-php.",
     "type": "library",
     "license": "MIT",
     "authors": [
         {
-            "name": "RelayStack",
-            "email": "dev@relaystack.io"
+            "name": "RelayStacks",
+            "email": "mahadikhah1@gmail.com"
         }
     ],
     "require": {
         "php": "^8.1",
-        "relaystack/conduit-php": "@dev",
+        "relaystacks/conduit-php": "^1.0",
         "illuminate/broadcasting": "^10.0|^11.0|^12.0|^13.0",
         "illuminate/support": "^10.0|^11.0|^12.0|^13.0"
     },
-    "repositories": [
-        {
-            "name": "packagist.org",
-            "type": "composer",
-            "url": "https://packagist.org"
-        },
-        {
-            "type": "path",
-            "url": "../conduit-php",
-            "options": { "symlink": true }
-        }
-    ],
     "autoload": {
         "psr-4": {
-            "RelayStack\\LaravelConduit\\": "src/"
+            "RelayStacks\\LaravelConduit\\": "src/"
         }
     },
     "extra": {
         "laravel": {
             "providers": [
-                "RelayStack\\LaravelConduit\\Providers\\ConduitServiceProvider"
+                "RelayStacks\\LaravelConduit\\Providers\\ConduitServiceProvider"
             ]
         }
     },

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace RelayStack\LaravelConduit\Providers;
+namespace RelayStacks\LaravelConduit\Providers;
 
 use Illuminate\Broadcasting\BroadcastManager;
 use Illuminate\Support\ServiceProvider;
-use RelayStack\Conduit\UnixSocketTransport;
-use RelayStack\LaravelConduit\Broadcasters\ConduitBroadcaster;
+use RelayStacks\Conduit\UnixSocketTransport;
+use RelayStacks\LaravelConduit\Broadcasters\ConduitBroadcaster;
 
 /**
  * Registers the "conduit" broadcast driver with Laravel's BroadcastManager.

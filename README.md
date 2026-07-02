@@ -1,6 +1,6 @@
-# relaystack/laravel-conduit
+# relaystacks/laravel-conduit
 
-Laravel broadcast driver for the RelayStack Conduit ecosystem — real-time events on shared hosting without Redis, Pusher, or long-running PHP.
+Laravel broadcast driver for the RelayStacks Conduit ecosystem — real-time events on shared hosting without Redis, Pusher, or long-running PHP.
 
 ## Why Conduit
 
@@ -17,7 +17,7 @@ Laravel Event (ShouldBroadcast)
 ConduitBroadcaster (this package)
     │
     ▼
-UnixSocketTransport (relaystack/conduit-php)
+UnixSocketTransport (relaystacks/conduit-php)
     │  JSON + optional HMAC signing
     ▼
 Unix domain socket (/home/user/laravel.sock)
@@ -32,7 +32,7 @@ Browser (Laravel Echo client)
 ## Installation
 
 ```bash
-composer require relaystack/laravel-conduit
+composer require relaystacks/laravel-conduit
 ```
 
 The service provider is auto-discovered — no manual registration needed.
@@ -193,7 +193,7 @@ Extends `Illuminate\Broadcasting\Broadcasters\Broadcaster`.
 
 - PHP >= 8.1
 - Laravel 10, 11, 12, or 13
-- `relaystack/conduit-php` (auto-required as a dependency)
+- `relaystacks/conduit-php` (auto-required as a dependency)
 
 ## License
 
