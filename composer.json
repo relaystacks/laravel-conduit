@@ -1,5 +1,5 @@
 {
-    "name": "relaystacks/lara-conduit",
+    "name": "relaystacks/laravel-conduit",
     "description": "Laravel broadcast driver for the Conduit ecosystem. Writes events to a Unix socket via relaystacks/conduit-php.",
     "type": "library",
     "license": "MIT",
